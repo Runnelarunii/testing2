@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Saridaaaa ❤️</title>
+    
+    <!-- Tailwind CSS for modern rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for UI elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for modern & handwritten aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Confetti Library for spectacular celebration effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.8s ease, background-image 0.8s ease;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Glassmorphism card to ensure readability over any custom background image */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Pulsing volume icon warning */
+        .pulse-effect {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+        /* Pop-up animation for letter reveal */
+        .pop-up {
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Hidden scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden bg-gradient-to-br from-[#ff9a9e] via-[#fecfef] to-[#fecfef]">
+
+    <!-- Dark overlay to make text pop over bright background images -->
+    <div id="bg-overlay" class="absolute inset-0 bg-black/10 transition-opacity duration-700 pointer-events-none"></div>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="track.mp3" type="audio/mpeg">
+        <!-- Fallback synth if track.mp3 fails -->
+    </audio>
+
+    <div class="w-full max-w-md z-10 pop-up">
+        <!-- Glassmorphism Card Container -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden transition-all duration-500">
+            
+            <!-- Top Icon Header -->
+            <div id="cake-container" class="text-6xl mb-4 transition-transform duration-500 hover:rotate-12 select-none">🎂</div>
+
+            <!-- Header Titles -->
+            <h1 class="text-3xl font-extrabold text-[#ff4757] tracking-tight mb-2">
+                Selamat Ulang Tahun!
+            </h1>
+            <p id="view-subtitle" class="text-[#747d8c] text-sm sm:text-base font-medium mb-2">
+                Halo, Bocilll! Ada pesan khusus nih buat kamu.
+            </p>
+            
+            <!-- Audio Note Hint -->
+            <p id="volume-hint" class="pulse-effect text-rose-500 text-xs sm:text-sm font-semibold mb-6 flex items-center justify-center gap-1.5">
+                <span>🔊</span> Nyalain ya volume HP kamu!
+            </p>
+
+            <!-- Main Button to open message -->
+            <button id="openBtn" onclick="bukaPesan()" class="w-full bg-[#ff4757] hover:bg-[#ff6b81] text-white font-bold py-3.5 px-6 rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 text-base flex items-center justify-center gap-2">
+                <i class="fas fa-heart"></i> Buka Pesannya Saridaaa
+            </button>
+
+            <!-- The Secret Letter Box (revealed on click) -->
+            <div id="secretMessage" class="hidden text-left mt-6 pt-6 border-t border-gray-200/50 space-y-4 no-scrollbar max-h-[300px] overflow-y-auto">
+                <p class="text-lg font-bold text-[#ff4757] flex items-center gap-2">
+                    Happy Birthday, Sarida! 🎉
+                </p>
+                <div class="text-[#2f3542] leading-relaxed text-sm sm:text-base space-y-3 font-medium">
+                    <p>Selamat ulang tahun untuk jiwa yang indah. Teruslah bersinar dengan caramu sendiri. Semoga di umur kamu yang sekarang, semua yang kamu harapkan bisa tercapai. Tetap jadi orang yang baik, makin sabar, dan sehat selalu ya.</p>
+                    <p>Bertambahnya usia berarti bertambah pula pesonamu. Selamat hari kelahiran, semoga harimu seindah senyummu.</p>
+                    <p>Have a wonderful, magical birthday!</p>
+                </div>
+                <div class="pt-2 text-right">
+                    <p class="handwritten text-3xl text-rose-600 font-bold"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Floating Settings Button (Bottom Right) -->
+    <button onclick="toggleSettings()" class="fixed bottom-4 right-4 z-30 w-11 h-11 bg-white/90 hover:bg-white text-gray-700 hover:text-[#ff4757] rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:rotate-45 active:scale-95" title="Ganti Background">
+        <i class="fas fa-cog text-xl"></i>
+    </button>
+
+    <!-- Drawer Panel for Setting Custom Backgrounds -->
+    <div id="settings-panel" class="fixed bottom-16 right-4 z-30 w-80 bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-2xl border border-gray-100 hidden pop-up">
+        <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-100">
+            <h3 class="font-bold text-gray-800 text-sm flex items-center gap-1.5">
+                <i class="fas fa-image text-rose-500"></i> Pengaturan Background
+            </h3>
+            <button onclick="toggleSettings()" class="text-gray-400 hover:text-gray-600 text-xs">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Quick Presets Selectors -->
+        <div class="space-y-3 text-xs">
+            <p class="font-semibold text-gray-500 uppercase tracking-wider">Pilih Preset Indah:</p>
+            <div class="grid grid-cols-2 gap-2">
+                <!-- Preset 1: Default Gradient -->
+                <button onclick="changeBackground('gradient')" class="p-2 rounded-lg border border-gray-200 text-left font-medium hover:bg-rose-50 transition bg-gradient-to-r from-pink-300 to-rose-200 text-gray-700 truncate">
+                    🎨 Default Pink
+                </button>
+                <!-- Preset 2: Bokeh Hearts -->
+                <button onclick="changeBackground('preset', 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000')" class="p-2 rounded-lg border border-gray-200 text-left font-medium hover:bg-rose-50 transition text-gray-700 truncate">
+                    💖 Love Bokeh
+                </button>
+                <!-- Preset 3: Balloons -->
+                <button onclick="changeBackground('preset', 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1000')" class="p-2 rounded-lg border border-gray-200 text-left font-medium hover:bg-rose-50 transition text-gray-700 truncate">
+                    🎈 Balon Pesta
+                </button>
+                <!-- Preset 4: Starry Magic -->
+                <button onclick="changeBackground('preset', 'https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?q=80&w=1000')" class="p-2 rounded-lg border border-gray-200 text-left font-medium hover:bg-rose-50 transition text-gray-700 truncate">
+                    ✨ Bintang Magic
+                </button>
+            </div>
+
+            <!-- Custom Image Input URL -->
+            <div class="pt-2">
+                <label class="block font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Gunakan URL Gambar Sendiri:</label>
+                <div class="flex gap-1.5">
+                    <input type="text" id="custom-bg-input" placeholder="Paste link foto pacar/bersama..." class="flex-1 border border-gray-300 rounded-lg p-2 text-xs focus:ring-1 focus:ring-rose-400 focus:border-rose-400 outline-none text-gray-700">
+                    <button onclick="applyCustomBackground()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 rounded-lg text-xs transition">Set</button>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1">Gunakan link langsung (Direct URL) gambar dari Pinterest/Unsplash/Imgur.</p>
+            </div>
+
+            <!-- Generate Shareable Link -->
+            <div class="pt-3 border-t border-gray-100">
+                <button onclick="generateShareLink()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fas fa-share-alt"></i> Salin Link Kustom
+                </button>
+                <p class="text-[9px] text-gray-400 text-center mt-1">Simpan background ini & bagikan linknya ke Sarida!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio Synth engine in case the local 'track.mp3' file is missing/error
+        let audioCtx = null;
+        let playInterval = null;
+        let isSynthesizing = false;
+
+        function startSynthMusic() {
+            if (isSynthesizing) return;
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                isSynthesizing = true;
+                
+                // Nostalgic dream chords progression: F - G - Em - Am
+                const chords = [
+                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+                    [196.00, 246.94, 293.66, 392.00], // G6
+                    [164.81, 196.00, 246.94, 329.63], // Em7
+                    [220.00, 261.63, 329.63, 392.00]  // Am7
+                ];
+
+                let bar = 0;
+                function playChord() {
+                    let now = audioCtx.currentTime;
+                    let notes = chords[bar % chords.length];
+                    notes.forEach((freq, i) => {
+                        let osc = audioCtx.createOscillator();
+                        let gainNode = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.05);
+                        
+                        gainNode.gain.setValueAtTime(0, now);
+                        gainNode.gain.linearRampToValueAtTime(0.04, now + 0.1);
+                        gainNode.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+                        
+                        osc.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 4);
+                    });
+                    bar++;
+                }
+
+                playChord();
+                playInterval = setInterval(playChord, 4000);
+            } catch(e) {
+                console.log("Audio synthesis not allowed or unsupported", e);
+            }
+        }
+    </script>
+
+    <script>
+        // State management
+        let config = {
+            bgType: "gradient", // 'gradient' or 'image'
+            bgUrl: ""
+        };
+
+        // Try decoding state from URL hash
+        function loadConfigFromHash() {
+            try {
+                if (window.location.hash && window.location.hash.length > 3) {
+                    const hashData = window.location.hash.substring(1);
+                    const decoded = JSON.parse(atob(hashData));
+                    if (decoded && decoded.bgType) {
+                        config = decoded;
+                    }
+                }
+            } catch (e) {
+                console.error("Gagal mengurai konfigurasi kustom link:", e);
+            }
+        }
+
+        // Apply background to DOM
+        function renderBackground() {
+            const overlay = document.getElementById('bg-overlay');
+            if (config.bgType === 'image' && config.bgUrl) {
+                document.body.style.backgroundImage = `url('${config.bgUrl}')`;
+                document.body.style.backgroundAttachment = 'fixed';
+                overlay.style.opacity = "1"; // Show overlay for text contrast
+                document.getElementById('custom-bg-input').value = config.bgUrl;
+            } else {
+                document.body.style.backgroundImage = "none";
+                document.body.style.backgroundAttachment = "initial";
+                overlay.style.opacity = "0.2"; // Light overlay
+                document.getElementById('custom-bg-input').value = "";
+            }
+        }
+
+        // Function to toggle Settings Panel
+        function toggleSettings() {
+            const panel = document.getElementById('settings-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // Background changing trigger
+        function changeBackground(type, url = '') {
+            config.bgType = type === 'gradient' ? 'gradient' : 'image';
+            config.bgUrl = url;
+            renderBackground();
+        }
+
+        function applyCustomBackground() {
+            const url = document.getElementById('custom-bg-input').value.trim();
+            if (url) {
+                changeBackground('preset', url);
+            } else {
+                changeBackground('gradient');
+            }
+        }
+
+        // Generate unique URL incorporating custom background to share with Sarida
+        function generateShareLink() {
+            try {
+                const jsonString = JSON.stringify(config);
+                const base64String = btoa(unescape(encodeURIComponent(jsonString)));
+                const shareableUrl = `${window.location.origin}${window.location.pathname}#${base64String}`;
+                
+                // Copy cleanly to clipboard
+                const dummyInput = document.createElement('input');
+                document.body.appendChild(dummyInput);
+                dummyInput.value = shareableUrl;
+                dummyInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummyInput);
+
+                showSimpleMessage("Link Kustom Berhasil Disalin! Kirimkan link ini ke Saridaaa.");
+            } catch (e) {
+                showSimpleMessage("Gagal menyalin link.");
+            }
+        }
+
+        function showSimpleMessage(text) {
+            const msgEl = document.createElement('div');
+            msgEl.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg pop-up text-center";
+            msgEl.innerText = text;
+            document.body.appendChild(msgEl);
+            setTimeout(() => msgEl.remove(), 4000);
+        }
+
+        function bukaPesan() {
+            const message = document.getElementById("secretMessage");
+            const btn = document.getElementById("openBtn");
+            const volumeNote = document.getElementById("volume-hint");
+            const cakeIcon = document.getElementById("cake-container");
+            
+            message.classList.remove('hidden');
+            message.classList.add('pop-up');
+            btn.classList.add('hidden');
+            volumeNote.classList.add('hidden');
+            
+            // Spin and change the top cake emoji to love hearts
+            cakeIcon.innerText = "💖";
+            cakeIcon.classList.add('animate-bounce');
+
+            // Play background music
+            const music = document.getElementById("bgMusic");
+            if (music) {
+                music.play().catch(() => {
+                    // Browsers block audio unless user interacts, so we trigger synth if source fails
+                    startSynthMusic();
+                });
+            }
+
+            // Burst deluxe colorful confetti
+            triggerDeluxeConfetti();
+        }
+
+        // Deluxe Celebration Confetti Explosion
+        function triggerDeluxeConfetti() {
+            var count = 200;
+            var defaults = {
+                origin: { y: 0.7 }
+            };
+
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        // Initialization
+        window.onload = function() {
+            loadConfigFromHash();
+            renderBackground();
+        };
+    </script>
+</body>
+</html>
